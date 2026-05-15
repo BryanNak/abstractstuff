@@ -393,12 +393,12 @@ def sanitize_filename(name: str, max_len: int = 150) -> str:
 def write_abstract_file(res: Result, out_dir: Path) -> Optional[Path]:
     if not res.abstract:
         return None
-    base = res.title or Path(res.pdf).stem
-    out_path = out_dir / f"{sanitize_filename(base)}_abstract.txt"
+    base = Path(res.pdf).stem
+    out_path = out_dir / f"{sanitize_filename(base)}.txt"
     if out_path.exists():
         i = 2
         while True:
-            cand = out_dir / f"{sanitize_filename(base)}_abstract_{i}.txt"
+            cand = out_dir / f"{sanitize_filename(base)}_{i}.txt"
             if not cand.exists():
                 out_path = cand
                 break
